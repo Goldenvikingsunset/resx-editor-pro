@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "mcp__ide__getDiagnostics",
+      "Bash(npm install:*)",
+      "Bash(typescript-language-server:*)",
+      "Bash(npm run compile:*)",
+      "Bash(test:*)",
+      "Bash(npm run package:*)",
+      "Bash(ls:*)",
+      "Bash(\"C:\\\\Users\\\\Renni\\\\Desktop\\\\resx-editor-pro\\\\.vscodeignore\" << 'EOF'\n.vscode/**\n.vscode-test/**\nsrc/**\ntest-fixtures/**\nnode_modules/**\n!node_modules/fast-xml-parser/**\n!node_modules/xlsx/**\n*.vsix\n.gitignore\n.eslintrc.json\n.prettierrc\ntsconfig.json\nesbuild.js\nscripts/**\nSPRINT_LOG.md\nSPRINT_2_TEST_PLAN.md\nSPRINT_2_NEW_FEATURES_TEST.md\nSPRINT_2_SUMMARY.md\nTESTING_GUIDE.md\nDEBUG_QUICK_REF.md\nSESSION_SUMMARY.md\n**/*.test.ts\n**/*.test.js\n**/*.map\nEOF)",
+      "Bash(code:*)",
+      "Bash(npx vsce:*)",
+      "Skill(schedule)",
+      "Bash(python -c \":*)"
+    ]
+  }
+}

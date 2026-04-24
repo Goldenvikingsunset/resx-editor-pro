@@ -1,0 +1,355 @@
+/* ResX Editor Pro — Webview styles
+   Uses VS Code CSS variables throughout — no hardcoded colours */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Toolbar ─────────────────────────────────────────────────────────────── */
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--vscode-editorGroupHeader-tabsBackground);
+  border-bottom: 1px solid var(--vscode-panel-border);
+  flex-shrink: 0;
+}
+
+#filter-input {
+  flex: 1;
+  max-width: 280px;
+  padding: 3px 8px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border);
+  border-radius: 2px;
+  font-size: var(--vscode-font-size);
+  outline: none;
+}
+
+#filter-input:focus {
+  border-color: var(--vscode-focusBorder);
+}
+
+#entry-count {
+  color: var(--vscode-descriptionForeground);
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+/* ── Culture indicator ───────────────────────────────────────────────────── */
+
+#culture-indicator {
+  display: none;
+  font-size: 11px;
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 1px solid var(--vscode-panel-border);
+}
+
+.culture-label {
+  color: var(--vscode-descriptionForeground);
+  margin-right: 4px;
+}
+
+.culture-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  margin: 0 2px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+}
+
+.culture-badge.culture-complete {
+  background: var(--vscode-testing-iconPassed, #73c991);
+  color: var(--vscode-editor-background);
+}
+
+.culture-badge.culture-incomplete {
+  background: var(--vscode-editorWarning-foreground, #cca700);
+  color: var(--vscode-editor-background);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+
+button {
+  padding: 3px 10px;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: var(--vscode-font-size);
+  font-family: var(--vscode-font-family);
+}
+
+button:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+button:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 1px;
+}
+
+#btn-sort-az,
+#btn-sort-za {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+#btn-sort-az:hover,
+#btn-sort-za:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+
+button.pro-button {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+  opacity: 0.7;
+}
+
+button.pro-button:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+  opacity: 1;
+}
+
+/* ── Error banner ────────────────────────────────────────────────────────── */
+
+#error-banner {
+  padding: 8px 12px;
+  background: var(--vscode-inputValidation-errorBackground);
+  color: var(--vscode-inputValidation-errorForeground);
+  border-bottom: 1px solid var(--vscode-inputValidation-errorBorder);
+  font-size: 12px;
+}
+
+#error-banner.hidden {
+  display: none;
+}
+
+/* ── Grid ────────────────────────────────────────────────────────────────── */
+
+#grid-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+#grid-header,
+.grid-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 180px 36px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+#grid-header {
+  background: var(--vscode-editorGroupHeader-tabsBackground);
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--vscode-foreground);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+#grid-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.grid-row {
+  background: var(--vscode-editor-background);
+  transition: background 80ms ease;
+}
+
+.grid-row:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+
+.grid-row.new-row {
+  background: var(--vscode-diffEditor-insertedLineBackground, var(--vscode-editor-background));
+}
+
+.grid-cell {
+  padding: 5px 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-right: 1px solid var(--vscode-panel-border);
+  display: flex;
+  align-items: flex-start;
+  min-height: 28px;
+  cursor: default;
+}
+
+.grid-cell:last-child {
+  border-right: none;
+}
+
+.col-key {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  color: var(--vscode-symbolIcon-keyForeground, var(--vscode-foreground));
+  cursor: default;
+}
+
+.col-value {
+  cursor: text;
+}
+
+.col-value:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+
+.col-comment {
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+  font-size: 11px;
+  cursor: text;
+}
+
+.col-comment:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+
+.col-actions {
+  justify-content: center;
+  align-items: center;
+  padding: 4px;
+}
+
+.cell-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.empty-value {
+  color: var(--vscode-inputValidation-warningForeground, orange);
+  font-style: italic;
+}
+
+/* ── Inline editors ──────────────────────────────────────────────────────── */
+
+.cell-editor {
+  width: 100%;
+  padding: 2px 6px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-focusBorder);
+  border-radius: 2px;
+  font-size: var(--vscode-font-size);
+  font-family: var(--vscode-font-family);
+  resize: vertical;
+  outline: none;
+}
+
+.key-editor {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  resize: none;
+}
+
+.cell-editor.invalid {
+  border-color: var(--vscode-inputValidation-errorBorder);
+  background: var(--vscode-inputValidation-errorBackground);
+}
+
+/* ── Action buttons ──────────────────────────────────────────────────────── */
+
+.btn-delete {
+  background: transparent;
+  color: var(--vscode-errorForeground);
+  border: none;
+  padding: 0 4px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 2px;
+  opacity: 0.5;
+  transition: opacity 80ms ease;
+}
+
+.grid-row:hover .btn-delete {
+  opacity: 1;
+}
+
+.btn-delete:hover {
+  background: var(--vscode-inputValidation-errorBackground);
+}
+
+.btn-save-new {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  padding: 2px 6px;
+  font-size: 14px;
+  margin-right: 2px;
+}
+
+.btn-cancel-new {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+  padding: 2px 6px;
+  font-size: 14px;
+}
+
+/* ── Empty state ─────────────────────────────────────────────────────────── */
+
+.grid-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+
+#grid-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+#grid-body::-webkit-scrollbar-thumb {
+  background: var(--vscode-scrollbarSlider-background);
+  border-radius: 4px;
+}
+
+#grid-body::-webkit-scrollbar-thumb:hover {
+  background: var(--vscode-scrollbarSlider-hoverBackground);
+}
+
+/* ── Duplicate key warning ───────────────────────────────────────────────── */
+
+.grid-row[data-duplicate="true"] .col-key {
+  color: var(--vscode-editorError-foreground);
+}
+
+.grid-row[data-duplicate="true"] .col-key::after {
+  content: " ⚠ duplicate";
+  font-size: 10px;
+  color: var(--vscode-editorWarning-foreground);
+}

@@ -1,0 +1,259 @@
+{
+  "name": "resx-editor-pro",
+  "displayName": "ResX Editor Pro",
+  "description": "The .resx editor VS Code was missing. Visual grid editor, translation, multi-culture view, and Excel round-trip for .NET localisation.",
+  "version": "0.9.0",
+  "publisher": "ginger-turtle",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ginger-turtle/resx-editor-pro"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "resx",
+    "resw",
+    "dotnet",
+    "localization",
+    "localisation",
+    "resource editor",
+    "net localization",
+    "resx translate",
+    "resx vscode"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "resxEditorPro.editor",
+        "displayName": "ResX Editor Pro",
+        "selector": [
+          {
+            "filenamePattern": "*.resx"
+          },
+          {
+            "filenamePattern": "*.resw"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "resxEditorPro.addEntry",
+        "title": "ResX: Add Entry",
+        "category": "ResX Editor Pro"
+      },
+      {
+        "command": "resxEditorPro.newFile",
+        "title": "ResX: New Resource File",
+        "category": "ResX Editor Pro"
+      },
+      {
+        "command": "resxEditorPro.translateMissing",
+        "title": "ResX: Translate Missing Strings (Pro)",
+        "category": "ResX Editor Pro"
+      },
+      {
+        "command": "resxEditorPro.exportExcel",
+        "title": "ResX: Export to Excel (Pro)",
+        "category": "ResX Editor Pro"
+      },
+      {
+        "command": "resxEditorPro.importExcel",
+        "title": "ResX: Import from Excel (Pro)",
+        "category": "ResX Editor Pro"
+      },
+      {
+        "command": "resxEditorPro.enterLicenceKey",
+        "title": "ResX: Enter Licence Key",
+        "category": "ResX Editor Pro"
+      },
+      {
+        "command": "resxEditorPro.resetFileNestingPrompt",
+        "title": "ResX: Reset File Nesting Prompt",
+        "category": "ResX Editor Pro"
+      },
+      {
+        "command": "resxEditorPro.showWelcome",
+        "title": "ResX: Show Getting Started Guide",
+        "category": "ResX Editor Pro"
+      },
+      {
+        "command": "resxEditorPro.multiCultureView",
+        "title": "ResX: Open Multi-Culture View (Pro)",
+        "category": "ResX Editor Pro"
+      },
+      {
+        "command": "resxEditorPro.translateAllMissing",
+        "title": "ResX: Translate All Missing (Pro)",
+        "category": "ResX Editor Pro",
+        "icon": "$(globe)"
+      }
+    ],
+    "configuration": {
+      "title": "ResX Editor Pro",
+      "properties": {
+        "resxEditorPro.generateDesignerOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Auto-generate .Designer.cs file when saving a .resx file. (Pro)"
+        },
+        "resxEditorPro.designerNamespace": {
+          "type": "string",
+          "default": "",
+          "description": "Namespace for generated .Designer.cs files. Leave blank to auto-detect from .csproj."
+        },
+        "resxEditorPro.deeplApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your DeepL API key for translation features. (Pro)"
+        },
+        "resxEditorPro.translationProvider": {
+          "type": "string",
+          "enum": [
+            "deepl",
+            "google"
+          ],
+          "default": "deepl",
+          "description": "Translation API provider. (Pro)"
+        }
+      }
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceExtname == .resx",
+          "command": "resxEditorPro.translateMissing",
+          "group": "resxEditorPro"
+        },
+        {
+          "when": "resourceExtname == .resx",
+          "command": "resxEditorPro.exportExcel",
+          "group": "resxEditorPro"
+        },
+        {
+          "when": "resourceExtname == .resx",
+          "command": "resxEditorPro.multiCultureView",
+          "group": "resxEditorPro"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "resxEditorPro.addEntry",
+          "when": "resourceExtname == .resx || resourceExtname == .resw"
+        },
+        {
+          "command": "resxEditorPro.translateMissing",
+          "when": "resourceExtname == .resx || resourceExtname == .resw"
+        },
+        {
+          "command": "resxEditorPro.exportExcel",
+          "when": "resourceExtname == .resx || resourceExtname == .resw"
+        },
+        {
+          "command": "resxEditorPro.importExcel",
+          "when": "resourceExtname == .resx || resourceExtname == .resw"
+        },
+        {
+          "command": "resxEditorPro.multiCultureView",
+          "when": "resourceExtname == .resx || resourceExtname == .resw"
+        },
+        {
+          "command": "resxEditorPro.openCultureFile",
+          "when": "false"
+        },
+        {
+          "command": "resxEditorPro.resetFileNestingPrompt",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "resxEditorPro.translateAllMissing",
+          "when": "view == resxEditorPro.missingKeys",
+          "group": "navigation"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "resxEditorPro.missingKeys",
+          "name": "ResX Missing Keys"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "resxEditorPro.missingKeys",
+        "contents": "No missing keys detected.\n\n[Open Multi-Culture View](command:resxEditorPro.multiCultureView)"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "resxEditorPro.welcome",
+        "title": "Get Started with ResX Editor Pro",
+        "description": "Edit .resx files visually, translate missing strings, and manage all cultures in one place.",
+        "steps": [
+          {
+            "id": "openFile",
+            "title": "Open a .resx file",
+            "description": "Open any .resx file — ResX Editor Pro activates automatically.",
+            "media": {
+              "markdown": "media/walkthrough/step1.md"
+            }
+          },
+          {
+            "id": "editGrid",
+            "title": "Edit in the grid",
+            "description": "Click any cell to edit inline. Tab to move between fields. Ctrl+Enter to add a new row.",
+            "media": {
+              "markdown": "media/walkthrough/step2.md"
+            }
+          },
+          {
+            "id": "upgradePro",
+            "title": "Unlock Pro features",
+            "description": "Run **ResX: Enter Licence Key** to unlock translation, Excel round-trip, and multi-culture view.",
+            "media": {
+              "markdown": "media/walkthrough/step3.md"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "node esbuild.js --minify && npm run copy-assets",
+    "compile": "node esbuild.js && npm run copy-assets",
+    "watch": "node esbuild.js --watch && npm run copy-assets",
+    "copy-assets": "node scripts/copy-webview-assets.js",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/test-electron": "^2.3.0",
+    "@vscode/vsce": "^2.22.0",
+    "esbuild": "^0.28.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.3.0",
+    "xlsx": "^0.18.5"
+  }
+}
