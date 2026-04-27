@@ -2,6 +2,8 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import { parseResx, updateEntryInXml } from '../editor/ResxDocument';
 import { detectCultureFiles } from './multiCulture';
+import type { ResxEntry } from '../editor/types';
+import { getNonce } from '../util/nonce';
 
 interface CultureData {
   uri: vscode.Uri;
@@ -84,7 +86,7 @@ export async function openMultiCultureView(
   }
 
   // Handle messages from webview
-  panel.webview.onDidReceiveMessage(
+  const messageDisposable = panel.webview.onDidReceiveMessage(
     async (message: PanelMessage) => {
       if (message.type === 'updateEntry') {
         const culture = cultures.find(c => c.lang === message.culture);
@@ -98,7 +100,7 @@ export async function openMultiCultureView(
         const updateResult = updateEntryInXml(rawXml, message.key, {
           value: message.value,
           ...(message.comment !== undefined ? { comment: message.comment } : {}),
-        });
+        }, parsed.value.indentSize);
         if (!updateResult.ok) {
           vscode.window.showErrorMessage(`Update failed: ${updateResult.error}`);
           return;
@@ -113,8 +115,7 @@ export async function openMultiCultureView(
       } else if (message.type === 'runCommand') {
         await vscode.commands.executeCommand(message.command, baseUri);
       }
-    },
-    undefined
+    }
   );
 
   // Refresh grid when any .resx in the same folder is saved (e.g. after translation)
@@ -124,7 +125,10 @@ export async function openMultiCultureView(
     if (path.dirname(doc.fileName) !== baseFolder) { return; }
     await refresh();
   });
-  panel.onDidDispose(() => saveListener.dispose());
+  panel.onDidDispose(() => {
+    saveListener.dispose();
+    messageDisposable.dispose();
+  });
 
   // Render webview content
   panel.webview.html = getMultiCultureHtml(baseEntries, cultures, panel.webview);
@@ -334,11 +338,3 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#039;');
 }
 
-function getNonce(): string {
-  let text = '';
-  const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  for (let i = 0; i < 32; i++) {
-    text += possible.charAt(Math.floor(Math.random() * possible.length));
-  }
-  return text;
-}

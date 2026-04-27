@@ -13,14 +13,9 @@ export async function checkAndOfferFileNesting(
   context: vscode.ExtensionContext,
   output: vscode.OutputChannel
 ): Promise<void> {
-  output.appendLine(`[File Nesting] Checking for companion files for: ${path.basename(document.fileName)}`);
-
   // Only prompt once per workspace
   const alreadyPrompted = context.workspaceState.get<boolean>(NESTING_PROMPTED_KEY, false);
-  if (alreadyPrompted) {
-    output.appendLine('[File Nesting] Already prompted in this workspace, skipping.');
-    return;
-  }
+  if (alreadyPrompted) { return; }
 
   const workspaceFolder = vscode.workspace.getWorkspaceFolder(document.uri);
   if (!workspaceFolder) {
@@ -29,13 +24,9 @@ export async function checkAndOfferFileNesting(
   }
 
   const companionFiles = await findCultureCompanionFiles(document.uri);
-  output.appendLine(`[File Nesting] Found ${companionFiles.length} companion files: ${companionFiles.map(f => path.basename(f)).join(', ') || 'none'}`);
-
   if (companionFiles.length === 0) {
     return;
   }
-
-  output.appendLine(`Detected ${companionFiles.length} culture companion files for ${path.basename(document.fileName)}`);
 
   // Check if nesting is already configured
   const config = vscode.workspace.getConfiguration('explorer.fileNesting', workspaceFolder);

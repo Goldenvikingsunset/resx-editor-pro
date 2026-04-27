@@ -2,30 +2,29 @@
   "name": "resx-editor-pro",
   "displayName": "ResX Editor Pro",
   "description": "The .resx editor VS Code was missing. Visual grid editor, translation, multi-culture view, and Excel round-trip for .NET localisation.",
-  "version": "0.9.0",
-  "publisher": "ginger-turtle",
+  "icon": "media/icon.png",
+  "version": "1.0.1",
+  "publisher": "GingerTurtle",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ginger-turtle/resx-editor-pro"
+    "url": "https://github.com/Goldenvikingsunset/resx-editor-pro"
   },
   "engines": {
     "vscode": "^1.85.0"
   },
   "categories": [
+    "Formatters",
+    "Linters",
     "Other"
   ],
   "keywords": [
     "resx",
-    "resw",
-    "dotnet",
     "localization",
+    "dotnet",
     "localisation",
-    "resource editor",
-    "net localization",
-    "resx translate",
-    "resx vscode"
+    "resw"
   ],
   "activationEvents": [],
   "main": "./out/extension.js",
@@ -96,6 +95,11 @@
         "title": "ResX: Translate All Missing (Pro)",
         "category": "ResX Editor Pro",
         "icon": "$(globe)"
+      },
+      {
+        "command": "resxEditorPro.openCultureFile",
+        "title": "ResX: Open Culture File",
+        "category": "ResX Editor Pro"
       }
     ],
     "configuration": {
@@ -110,11 +114,6 @@
           "type": "string",
           "default": "",
           "description": "Namespace for generated .Designer.cs files. Leave blank to auto-detect from .csproj."
-        },
-        "resxEditorPro.deeplApiKey": {
-          "type": "string",
-          "default": "",
-          "description": "Your DeepL API key for translation features. (Pro)"
         },
         "resxEditorPro.translationProvider": {
           "type": "string",
@@ -191,6 +190,7 @@
         }
       ]
     },
+    
     "viewsWelcome": [
       {
         "view": "resxEditorPro.missingKeys",

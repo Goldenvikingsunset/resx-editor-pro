@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import { parseResx, addEntryToXml, updateEntryInXml, deleteEntryFromXml } from './ResxDocument';
 import type { LicenceManager } from '../licence/LicenceManager';
+import { CHECKOUT_ANNUAL, CHECKOUT_LIFETIME } from '../licence/LicenceManager';
 import type { ResxEntry } from './types';
 import { checkAndOfferFileNesting } from '../features/fileNesting';
 import { detectCultureFiles } from '../features/multiCulture';
@@ -123,7 +124,6 @@ export class ResxEditorProvider implements vscode.CustomTextEditorProvider {
     document: vscode.TextDocument,
     webview: vscode.Webview
   ): Promise<void> {
-    this._output.appendLine(`[DEBUG] _sendEntries called for ${path.basename(document.fileName)}`);
     const result = parseResx(document.getText());
     if (!result.ok) {
       if (result.error === 'MERGE_CONFLICT') {
@@ -134,7 +134,6 @@ export class ResxEditorProvider implements vscode.CustomTextEditorProvider {
       }
       return;
     }
-    this._output.appendLine(`[DEBUG] Parsed ${result.value.entries.length} entries successfully`);
 
     // Detect culture files and analyze missing keys (Sprint 4)
     const cultureUris = await detectCultureFiles(document.uri);
@@ -157,7 +156,6 @@ export class ResxEditorProvider implements vscode.CustomTextEditorProvider {
       showComment,
     });
     this._onEntriesChanged?.(result.value.entries.length);
-    this._output.appendLine(`[DEBUG] Posted entries message to webview`);
 
     // Send culture file and missing key data
     if (cultures.length > 0) {
@@ -165,7 +163,6 @@ export class ResxEditorProvider implements vscode.CustomTextEditorProvider {
         type: 'cultureFiles',
         cultures,
       });
-      this._output.appendLine(`[DEBUG] Posted cultureFiles: ${cultures.join(', ')}`);
 
       const missingKeySummary = cultureStatuses.map(s => ({
         lang: s.lang,
@@ -177,7 +174,6 @@ export class ResxEditorProvider implements vscode.CustomTextEditorProvider {
         type: 'missingKeySummary',
         data: missingKeySummary,
       });
-      this._output.appendLine(`[DEBUG] Posted missingKeySummary: ${JSON.stringify(missingKeySummary)}`);
     }
   }
 
@@ -208,7 +204,7 @@ export class ResxEditorProvider implements vscode.CustomTextEditorProvider {
     const result = updateEntryInXml(parsed.value.rawXml, payload.key, {
       ...(payload.value !== undefined ? { value: payload.value } : {}),
       ...(payload.comment !== undefined ? { comment: payload.comment } : {}),
-    });
+    }, parsed.value.indentSize);
     if (!result.ok) {
       this._output.appendLine(`Update entry error: ${result.error}`);
       return;
@@ -252,13 +248,14 @@ export class ResxEditorProvider implements vscode.CustomTextEditorProvider {
 
   private _showUpgradePrompt(feature: string): void {
     vscode.window.showInformationMessage(
-      `${feature} is a Pro feature.`,
-      'Upgrade to Pro'
+      `${feature} is a Pro feature. Unlock translation, multi-culture view, and Excel round-trip.`,
+      'Annual — £29.99/yr',
+      'Lifetime — £79.99'
     ).then(selection => {
-      if (selection === 'Upgrade to Pro') {
-        vscode.env.openExternal(
-          vscode.Uri.parse('https://gingerturtle.dev/resx-editor-pro')
-        );
+      if (selection === 'Annual — £29.99/yr') {
+        vscode.env.openExternal(vscode.Uri.parse(CHECKOUT_ANNUAL));
+      } else if (selection === 'Lifetime — £79.99') {
+        vscode.env.openExternal(vscode.Uri.parse(CHECKOUT_LIFETIME));
       }
     });
   }

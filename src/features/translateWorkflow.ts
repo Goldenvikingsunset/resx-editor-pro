@@ -4,6 +4,7 @@ import { parseResx, addEntryToXml } from '../editor/ResxDocument';
 import { analyseMissingKeys } from './missingKeys';
 import { translateEntries, type TranslationProvider, type TranslationResult } from './translate';
 import type { ResxEntry } from '../editor/types';
+import { getNonce } from '../util/nonce';
 
 export async function runTranslateWorkflow(
   uri: vscode.Uri,
@@ -96,6 +97,7 @@ async function showTranslationPreview(
   indentSize: 2 | 4,
   lineEnding: '\r\n' | '\n'
 ): Promise<void> {
+  const nonce = getNonce();
   const panel = vscode.window.createWebviewPanel(
     'resxTranslationPreview',
     `Translation Preview — ${path.basename(targetUri.fsPath)}`,
@@ -110,7 +112,7 @@ async function showTranslationPreview(
       <td class="translated">${escapeHtml(t.translated)}</td>
     </tr>`).join('');
 
-  panel.webview.html = buildPreviewHtml(rows, translations.length, path.basename(targetUri.fsPath));
+  panel.webview.html = buildPreviewHtml(rows, translations.length, path.basename(targetUri.fsPath), nonce);
 
   panel.webview.onDidReceiveMessage(async (msg: { type: string }) => {
     if (msg.type === 'apply') {
@@ -153,11 +155,12 @@ async function applyTranslations(
   await doc.save();
 }
 
-function buildPreviewHtml(rows: string, count: number, filename: string): string {
+function buildPreviewHtml(rows: string, count: number, filename: string, nonce: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Translation Preview</title>
   <style>
@@ -188,7 +191,7 @@ function buildPreviewHtml(rows: string, count: number, filename: string): string
     <button id="apply">Apply All</button>
     <button id="cancel">Cancel</button>
   </div>
-  <script>
+  <script nonce="${nonce}">
     const vscode = acquireVsCodeApi();
     document.getElementById('apply').addEventListener('click', () => vscode.postMessage({ type: 'apply' }));
     document.getElementById('cancel').addEventListener('click', () => vscode.postMessage({ type: 'cancel' }));

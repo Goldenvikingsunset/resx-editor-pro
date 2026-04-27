@@ -145,8 +145,10 @@ export function addEntryToXml(
 export function updateEntryInXml(
   rawXml: string,
   key: string,
-  updates: Partial<Pick<ResxEntry, 'value' | 'comment'>>
+  updates: Partial<Pick<ResxEntry, 'value' | 'comment'>>,
+  indentSize: 2 | 4 = 4
 ): Result<string> {
+  const indent = ' '.repeat(indentSize);
   // Regex to find the specific <data name="key"> block
   // Handles both xml:space="preserve" and plain data elements
   const dataBlockRegex = new RegExp(
@@ -182,7 +184,7 @@ export function updateEntryInXml(
         // Add comment before closing tag
         newInner = newInner.replace(
           /(\s*)$/,
-          `\n    <comment>${escapeXml(updates.comment)}</comment>$1`
+          `\n${indent}  <comment>${escapeXml(updates.comment)}</comment>$1`
         );
       }
     }

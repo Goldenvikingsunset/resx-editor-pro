@@ -15,7 +15,7 @@ export class MissingKeysProvider implements vscode.TreeDataProvider<MissingKeyIt
 
   constructor(
     private readonly licence: LicenceManager,
-    private readonly output: vscode.OutputChannel
+    _output: vscode.OutputChannel
   ) {}
 
   get currentBaseFile(): vscode.Uri | undefined { return this._currentBaseFile; }
@@ -63,7 +63,7 @@ export class MissingKeysProvider implements vscode.TreeDataProvider<MissingKeyIt
         new MissingKeyItem(
           'Upgrade to Pro to detect missing keys',
           vscode.TreeItemCollapsibleState.None,
-          '🔒'
+          new vscode.ThemeIcon('lock')
         ),
       ];
     }
@@ -73,7 +73,7 @@ export class MissingKeysProvider implements vscode.TreeDataProvider<MissingKeyIt
         new MissingKeyItem(
           'Open a .resx file to see missing keys',
           vscode.TreeItemCollapsibleState.None,
-          'ℹ️'
+          new vscode.ThemeIcon('info')
         ),
       ];
     }
@@ -83,7 +83,7 @@ export class MissingKeysProvider implements vscode.TreeDataProvider<MissingKeyIt
         new MissingKeyItem(
           'No culture files found',
           vscode.TreeItemCollapsibleState.None,
-          'ℹ️'
+          new vscode.ThemeIcon('info')
         ),
       ];
     }
@@ -96,7 +96,9 @@ export class MissingKeysProvider implements vscode.TreeDataProvider<MissingKeyIt
           ? `${culture.lang.toUpperCase()} — complete ✓`
           : `${culture.lang.toUpperCase()} — ${missingCount} missing`;
 
-        const icon = missingCount === 0 ? '✅' : '📁';
+        const icon = missingCount === 0
+          ? new vscode.ThemeIcon('pass', new vscode.ThemeColor('testing.iconPassed'))
+          : new vscode.ThemeIcon('folder');
         const state = missingCount === 0
           ? vscode.TreeItemCollapsibleState.None
           : vscode.TreeItemCollapsibleState.Collapsed;
@@ -115,10 +117,10 @@ export class MissingKeysProvider implements vscode.TreeDataProvider<MissingKeyIt
         const item = new MissingKeyItem(
           key,
           vscode.TreeItemCollapsibleState.None,
-          '🔑'
+          new vscode.ThemeIcon('key')
         );
         item.contextValue = 'missingKey';
-        item.cultureUri = element.cultureUri;
+        item.cultureUri = element.cultureUri!;
         item.keyName = key;
 
         // Make it clickable — open the culture file when clicked
@@ -144,8 +146,9 @@ class MissingKeyItem extends vscode.TreeItem {
   constructor(
     public readonly label: string,
     public readonly collapsibleState: vscode.TreeItemCollapsibleState,
-    public readonly iconPath?: string
+    icon?: vscode.ThemeIcon
   ) {
     super(label, collapsibleState);
+    if (icon) { this.iconPath = icon; }
   }
 }

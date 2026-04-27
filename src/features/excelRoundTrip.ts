@@ -111,7 +111,7 @@ export async function importFromExcel(baseUri: vscode.Uri): Promise<Result<void>
         if (!key) { continue; }
 
         if (existingKeys.has(key)) {
-          const r = updateEntryInXml(xml, key, { value });
+          const r = updateEntryInXml(xml, key, { value }, parsed.value.indentSize);
           if (r.ok) { xml = r.value; }
         } else {
           const comment = row['Comment'];

@@ -3,8 +3,6 @@
 src/**
 test-fixtures/**
 node_modules/**
-!node_modules/fast-xml-parser/**
-!node_modules/xlsx/**
 *.vsix
 .gitignore
 .eslintrc.json
@@ -25,3 +23,6 @@ SESSION_SUMMARY.md
 .claude/
 CLAUDE.md
 RELEASE_NOTES.md
+MARKETPLACE_LISTING.md
+MEDIUM_ARTICLE_BRIEF.md
+LEMONSQUEEZY_COPY.md

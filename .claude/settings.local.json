@@ -13,7 +13,10 @@
       "Bash(code:*)",
       "Bash(npx vsce:*)",
       "Skill(schedule)",
-      "Bash(python -c \":*)"
+      "Bash(python -c \":*)",
+      "Bash(npx tsc:*)",
+      "Bash(node -e \"const s = require\\(''fs''\\).readFileSync\\(''out/extension.js'',''utf8''\\); console.log\\(''fast-xml-parser bundled:'', s.includes\\(''FastXMLParser''\\) || s.includes\\(''XMLParser''\\)\\); console.log\\(''xlsx bundled:'', s.includes\\(''SheetNames''\\) || s.includes\\(''sheet_to_json''\\)\\);\")",
+      "Bash(npm run:*)"
     ]
   }
 }

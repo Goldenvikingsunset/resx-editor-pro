@@ -56,7 +56,7 @@ function buildPropertyBlock(entries: ResxEntry[]): string {
   return entries.map(e => {
     const name = safePropertyName(e.key);
     const preview = e.value.length > 60 ? `${e.value.slice(0, 60)}\u2026` : e.value;
-    return `    /// <summary>Gets: ${preview}</summary>\n    public static string ${name} =>\n        ResourceManager.GetString("${e.key}", _resourceCulture)!;`;
+    return `    /// <summary>Gets: ${preview}</summary>\n    public static string ${name} =>\n        ResourceManager.GetString("${e.key}", _resourceCulture) ?? string.Empty;`;
   }).join('\n\n');
 }
 
@@ -79,7 +79,7 @@ using System.Globalization;
 [global::System.CodeDom.Compiler.GeneratedCodeAttribute("ResX Editor Pro", "1.0.0")]
 [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
 [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-public class ${safeClass} {
+internal class ${safeClass} {
 
     private static global::System.Resources.ResourceManager? _resourceManager;
     private static global::System.Globalization.CultureInfo? _resourceCulture;

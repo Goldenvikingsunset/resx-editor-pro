@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs/promises';
 import { ResxEditorProvider } from './editor/ResxEditorProvider';
-import { LicenceManager } from './licence/LicenceManager';
+import { LicenceManager, CHECKOUT_ANNUAL, CHECKOUT_LIFETIME } from './licence/LicenceManager';
 import { MissingKeysProvider } from './sidebar/MissingKeysProvider';
 import { EMPTY_RESX_TEMPLATE } from './editor/ResxDocument';
 import { openMultiCultureView } from './features/multiCultureView';
@@ -205,7 +205,7 @@ export function activate(context: vscode.ExtensionContext): void {
     }),
 
     vscode.commands.registerCommand('resxEditorPro.showWelcome', async () => {
-      await vscode.commands.executeCommand('workbench.action.openWalkthrough', 'ginger-turtle.resx-editor-pro#resxEditorPro.welcome');
+      await vscode.commands.executeCommand('workbench.action.openWalkthrough', 'GingerTurtle.resx-editor-pro#resxEditorPro.welcome');
     }),
 
     vscode.commands.registerCommand('resxEditorPro.showCommands', async () => {
@@ -408,13 +408,14 @@ async function offerGitDiffConfig(
 
 function showUpgradePrompt(feature: string): void {
   vscode.window.showInformationMessage(
-    `${feature} is a Pro feature.`,
-    'Upgrade to Pro'
+    `${feature} is a Pro feature. Unlock translation, multi-culture view, and Excel round-trip.`,
+    'Annual — £29.99/yr',
+    'Lifetime — £79.99'
   ).then(selection => {
-    if (selection === 'Upgrade to Pro') {
-      vscode.env.openExternal(
-        vscode.Uri.parse('https://gingerturtle.dev/resx-editor-pro')
-      );
+    if (selection === 'Annual — £29.99/yr') {
+      vscode.env.openExternal(vscode.Uri.parse(CHECKOUT_ANNUAL));
+    } else if (selection === 'Lifetime — £79.99') {
+      vscode.env.openExternal(vscode.Uri.parse(CHECKOUT_LIFETIME));
     }
   });
 }
