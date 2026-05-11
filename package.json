@@ -1,9 +1,9 @@
 {
   "name": "resx-editor-pro",
   "displayName": "ResX Editor Pro",
-  "description": "The .resx editor VS Code was missing. Visual grid editor, translation, multi-culture view, and Excel round-trip for .NET localisation.",
+  "description": "Visual grid editor for .resx and .resw files. Translate strings with DeepL/Google, export to Excel, multi-culture view. Free + Pro localisation tool for .NET developers.",
   "icon": "media/icon.png",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "GingerTurtle",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
@@ -15,16 +15,26 @@
     "vscode": "^1.85.0"
   },
   "categories": [
-    "Formatters",
-    "Linters",
-    "Other"
+    "Linters"
   ],
   "keywords": [
     "resx",
     "localization",
-    "dotnet",
     "localisation",
-    "resw"
+    "translation",
+    "translator",
+    "i18n",
+    "l10n",
+    "internationalization",
+    "dotnet",
+    "resw",
+    "resource-file",
+    "visual-editor",
+    "xml-editor",
+    "excel-round-trip",
+    "multilingual",
+    "deepl",
+    "multi-culture"
   ],
   "activationEvents": [],
   "main": "./out/extension.js",

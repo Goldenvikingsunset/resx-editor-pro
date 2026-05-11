@@ -1,16 +1,32 @@
-# ResX Editor Pro
+# ResX Editor Pro — Visual Editor & Translator for .resx/.resw
 
 > The `.resx` editor VS Code was missing.
 
 ![ResX Editor Pro — grid editor in action](https://raw.githubusercontent.com/Goldenvikingsunset/resx-editor-pro/main/media/hero.gif)
 
-Edit, translate, and manage `.resx` resource files without ever touching raw XML. Built for .NET developers on VS Code — especially those who moved from Visual Studio for Mac after its 2024 deprecation.
+**ResX Editor Pro** is the visual grid editor and localisation translator for `.resx` and `.resw` resource files in VS Code. Edit, translate, and manage multilingual strings without touching raw XML. Built for .NET developers — especially those migrating from Visual Studio for Mac after its 2024 deprecation.
+
+- **Translate missing strings** with DeepL or Google Translate (Pro)
+- **Export/import Excel** round-trip for collaborative translation
+- **Multi-culture grid** view — manage all language files side-by-side (Pro)
+- **Zero XML editing** — visual grid, automatic formatting, lossless saves
 
 ---
 
-## Why ResX Editor Pro?
+## Installation
 
-The most-installed `.resx` extension (39k installs) has been dead since 2020. Every alternative has a critical flaw:
+1. Open VS Code Extensions (Ctrl+Shift+X / Cmd+Shift+X)
+2. Search for **ResX Editor Pro**
+3. Click Install
+4. Open any `.resx` or `.resw` file — the visual grid editor activates automatically
+
+No configuration needed. Free tier works out of the box.
+
+---
+
+## Why Choose ResX Editor Pro?
+
+The most-installed `.resx` extension (39k installs) has been dead since 2020. Every alternative has critical flaws:
 
 | Extension | Problem |
 |---|---|
@@ -57,9 +73,46 @@ Explorer panel showing per-culture completion. Click a missing key to open that 
 Regenerates the strongly-typed resource class on every save — in-process, no `resgen.exe` required. Includes the OmniSharp `.csproj` fix VS Code skips by default.
 
 ---
+FAQ & Troubleshooting
 
+### How do I translate my resource strings?
+**Pro only.** Run `ResX: Translate Missing Strings` (Cmd/Ctrl+Shift+P) and connect your DeepL or Google Translate API key. Your key is stored securely in VS Code — never sent to our servers.
+
+### How do I manage translations for multiple languages?
+**Multi-culture grid (Pro).** Open the grid with multiple culture files (`.fr.resx`, `.de.resx`) — they appear in one synchronized view. Edit all languages side-by-side.
+
+### Can I work with Excel?
+**Yes (Pro).** Export all cultures to `.xlsx`, send to translators, import back. Every `.resx` file updates atomically.
+
+### Why does my .resx file look different in Git diff?
+**You're not using ResX Editor Pro yet!** Other editors rewrite your entire XML on every save — Git shows every line changed. ResX Editor Pro only modifies changed strings, keeping Git diffs clean.
+
+### Is this free?
+**Yes, with optional Pro.** Core features (grid editing, sorting, validation, file creation) are always free. Pro adds translation ($29.99/year or $79.99 lifetime).
+
+### Which file formats does this support?
+`.resx` (standard .NET resource files) and `.resw` (Windows Resources). XLIFF (`.xlf`) support coming in v1.1.
+
+---
+
+## 
 ## Quick Start
+What People Search For (And What We Solve)
 
+| Search Term | What ResX Editor Pro Does |
+|---|---|
+| **resx editor VS Code** | ✅ Full visual grid, not XML |
+| **.NET localization editor** | ✅ Free + Pro localisation manager |
+| **translation editor .resx** | ✅ DeepL/Google integration (Pro) |
+| **Excel to resx** | ✅ Excel round-trip import/export (Pro) |
+| **multilingual .NET** | ✅ Multi-culture grid view (Pro) |
+| **i18n editor** | ✅ Internationalisation workflow complete |
+| **resource file manager** | ✅ Full CRUD + validation |
+| **how to translate resx files** | ✅ One-click DeepL translate (Pro) |
+
+---
+
+## 
 1. Install ResX Editor Pro
 2. Open any `.resx` file — the grid activates automatically
 3. Click any cell to edit inline. Tab moves between fields. Ctrl+Enter adds a new row.

@@ -4,7 +4,7 @@
 ResX Editor Pro
 
 ## Short Description (max 120 chars)
-The .resx editor VS Code was missing. Grid editor, DeepL translation, multi-culture view, Excel round-trip.
+Visual grid editor + translator for .resx/.resw files. Free localisation tool for .NET. Excel round-trip, DeepL/Google, multi-culture.
 
 ## Full Description (Marketplace — supports Markdown)
 
